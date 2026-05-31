@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINAL ARC</title>
+<meta property="og:title" content="FINAL ARC"/>
+<meta property="og:description" content="Every story has a final arc. Wear yours."/>
+<meta name="theme-color" content="#CC2200"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#080808;font-family:'Inter','Arial Black',Arial,sans-serif;min-height:100vh;color:#fff;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+  .glow-bg{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(204,34,0,0.12) 0%,transparent 70%);pointer-events:none;z-index:0;}
+  .container{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 60px;}
+
+  /* HERO */
+  .hero{display:flex;flex-direction:column;align-items:center;padding:56px 0 40px;text-align:center;}
+  .logo-mark{width:96px;height:96px;border-radius:24px;background:#0f0f0f;border:1px solid #1e1e1e;display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative;}
+  .logo-mark::after{content:'';position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(204,34,0,0.3);}
+  .brand-name{font-size:32px;font-weight:900;letter-spacing:4px;color:#fff;margin-bottom:6px;text-transform:uppercase;}
+  .tagline{font-size:13px;color:#444;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;}
+  .hero-quote{font-size:15px;color:#888;line-height:1.8;margin-bottom:6px;}
+  .hero-quote strong{color:#CC2200;font-weight:700;}
+  .collections-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center;}
+  .col-pill{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px;border:0.5px solid #222;color:#555;}
+  .col-pill.active{border-color:#CC2200;color:#CC2200;}
+
+  /* DIVIDER */
+  .divider{width:100%;height:0.5px;background:linear-gradient(90deg,transparent,#1e1e1e,transparent);margin:8px 0 28px;}
+
+  /* SECTION TITLE */
+  .section-title{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#333;margin-bottom:14px;}
+
+  /* LINKS */
+  .links-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+  .link-card{display:flex;align-items:center;gap:14px;background:#0e0e0e;border:0.5px solid #1a1a1a;border-radius:16px;padding:14px 18px;text-decoration:none;color:#fff;transition:border-color 0.2s,background 0.2s,transform 0.15s;cursor:pointer;position:relative;overflow:hidden;}
+  .link-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,34,0,0.03),transparent);opacity:0;transition:opacity 0.2s;}
+  .link-card:hover{border-color:#CC2200;background:#111;transform:translateY(-1px);}
+  .link-card:hover::before{opacity:1;}
+  .link-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .ig-icon{background:linear-gradient(135deg,#833ab4 0%,#fd1d1d 50%,#fcb045 100%);}
+  .tt-icon{background:#111;border:0.5px solid #333;}
+  .wa-icon{background:#0a3d2e;}
+  .cart-icon{background:#1a0000;border:0.5px solid #CC2200;}
+  .link-info{flex:1;}
+  .link-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .link-sub{font-size:11px;color:#444;}
+  .link-arrow{font-size:18px;color:#2a2a2a;transition:color 0.2s;}
+  .link-card:hover .link-arrow{color:#CC2200;}
+  .badge-drop{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:#CC2200;color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:0.08em;text-transform:uppercase;}
+
+  /* COUNTDOWN */
+  .drop-card{background:#0e0e0e;border:0.5px solid #CC2200;border-radius:16px;padding:18px 20px;margin-bottom:28px;text-align:center;position:relative;overflow:hidden;}
+  .drop-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#CC2200,transparent);}
+  .drop-eyebrow{font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#CC2200;margin-bottom:8px;}
+  .drop-title{font-size:18px;font-weight:900;color:#fff;letter-spacing:2px;margin-bottom:6px;}
+  .drop-sub{font-size:11px;color:#444;margin-bottom:14px;}
+  .countdown-row{display:flex;justify-content:center;gap:12px;}
+  .count-block{text-align:center;}
+  .count-num{font-size:28px;font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;}
+  .count-label{font-size:9px;color:#444;letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;}
+  .count-sep{font-size:24px;color:#CC2200;align-self:flex-start;padding-top:4px;}
+
+  /* FOOTER */
+  .footer{text-align:center;padding-top:16px;border-top:0.5px solid #141414;}
+  .footer-brand{font-size:11px;font-weight:700;letter-spacing:3px;color:#222;text-transform:uppercase;margin-bottom:4px;}
+  .footer-tag{font-size:10px;color:#CC2200;letter-spacing:2px;text-transform:uppercase;}
+
+  /* MOBILE */
+  @media(max-width:480px){
+    .brand-name{font-size:26px;}
+    .count-num{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="container">
+
+  <div class="hero">
+    <div class="logo-mark">
+      <svg width="70" height="70" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <text x="4" y="42" font-family="Arial Black,sans-serif" font-size="38" font-weight="900" fill="#ffffff" letter-spacing="-1">FA</text>
+        <line x1="4" y1="48" x2="66" y2="48" stroke="#CC2200" stroke-width="2.5"/>
+        <circle cx="18" cy="55" r="3" fill="#CC2200"/>
+        <circle cx="35" cy="58" r="4" fill="#CC2200"/>
+        <circle cx="50" cy="53" r="2.5" fill="#CC2200"/>
+      </svg>
+    </div>
+    <div class="brand-name">Final Arc</div>
+    <div class="tagline">Wear The Arc</div>
+    <div class="hero-quote">Every story has a final arc.<br><strong>Wear yours.</strong></div>
+    <div class="collections-row">
+      <div class="col-pill active">Anime</div>
+      <div class="col-pill active">Cartoon</div>
+      <div class="col-pill">Limited drops</div>
+      <div class="col-pill">No restock</div>
+    </div>
+  </div>
+
+  <div class="drop-card">
+    <div class="drop-eyebrow">Coming Soon</div>
+    <div class="drop-title">DROP 01</div>
+    <div class="drop-sub">Anime · Cartoon · 15 pieces only</div>
+    <div class="countdown-row">
+      <div class="count-block"><div class="count-num" id="cd-days">00</div><div class="count-label">Days</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-block"><div class="count-num" id="cd-hrs">00</div><div class="count-label">Hours</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-block"><div class="count-num" id="cd-min">00</div><div class="count-label">Mins</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-block"><div class="count-num" id="cd-sec">00</div><div class="count-label">Secs</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Follow us</div>
+  <div class="links-stack">
+    <a class="link-card" href="https://instagram.com/finalarc" target="_blank">
+      <div class="link-icon ig-icon">📸</div>
+      <div class="link-info"><div class="link-title">Instagram</div><div class="link-sub">@finalarc</div></div>
+      <div class="link-arrow">›</div>
+    </a>
+    <a class="link-card" href="https://tiktok.com/@finalarc" target="_blank">
+      <div class="link-icon tt-icon">🎵</div>
+      <div class="link-info"><div class="link-title">TikTok</div><div class="link-sub">@finalarc</div></div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title">Order now</div>
+  <div class="links-stack">
+    <a class="link-card" href="https://wa.me/20XXXXXXXXXX" target="_blank">
+      <div class="link-icon wa-icon">💬</div>
+      <div class="link-info"><div class="link-title">Order on WhatsApp</div><div class="link-sub">Message us to place your order</div></div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title">Collections</div>
+  <div class="links-stack">
+    <a class="link-card" href="#">
+      <div class="link-icon cart-icon">🎬</div>
+      <div class="link-info"><div class="link-title">Cartoon Collection</div><div class="link-sub">Scar · Tai Lung · and more</div></div>
+      <div class="badge-drop">Drop 01</div>
+    </a>
+    <a class="link-card" href="#">
+      <div class="link-icon cart-icon">⚔️</div>
+      <div class="link-info"><div class="link-title">Anime Collection</div><div class="link-sub">Unohana · Ichigo · Guts · and more</div></div>
+      <div class="badge-drop">Drop 01</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">Final Arc</div>
+    <div class="footer-tag">Wear The Arc</div>
+  </div>
+
+</div>
+<script>
+const dropDate = new Date();
+dropDate.setDate(dropDate.getDate() + 30);
+function updateCountdown(){
+  const diff = dropDate - new Date();
+  if(diff<=0) return;
+  document.getElementById('cd-days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hrs').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-min').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-sec').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+</body>
+</html>
